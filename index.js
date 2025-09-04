@@ -7,8 +7,10 @@ const typeDefs = gql`
     price: Float
     isTrainer: Boolean
     courses: [Course]
+    course(id: ID!): Course
   }
   type Course {
+    id: String!
     name: String!
     description: String!
     price: Float!
@@ -57,6 +59,14 @@ const resolvers = {
     courses: () => {
       return courses;
     },
+    course: (parent, args, context) => {
+      const id = args.id;      
+      const course = courses.find((course) => course.id === id);
+      if(!course) {
+        return null;
+      }
+      return course;
+    }
   },
 };
 
