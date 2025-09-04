@@ -1,12 +1,5 @@
 const { ApolloServer, gql } = require("apollo-server");
 
-const genres = [
-  { id: "cat-01", name: "Fiction" },
-  { id: "cat-02", name: "Non-Fiction" },
-  { id: "cat-03", name: "Science Fiction" },
-  { id: "cat-04", name: "Fantasy" },
-]
-
 const typeDefs = gql`
   type Query {
     welcome: String!
@@ -29,8 +22,16 @@ const typeDefs = gql`
   type Genre {
     id: ID!
     name: String!
+    courses: [Course!]!
   }
 `;
+
+const genres = [
+  { id: "cat-01", name: "Fiction" },
+  { id: "cat-02", name: "Non-Fiction" },
+  { id: "cat-03", name: "Science Fiction" },
+  { id: "cat-04", name: "Fantasy" },
+];
 
 const courses = [
   {
@@ -77,9 +78,9 @@ const resolvers = {
       return courses;
     },
     course: (parent, args, context) => {
-      const id = args.id;      
+      const id = args.id;
       const course = courses.find((course) => course.id === id);
-      if(!course) {
+      if (!course) {
         return null;
       }
       return course;
@@ -88,12 +89,17 @@ const resolvers = {
       return genres;
     },
     genre: (parent, args, context) => {
-      const id = args.id;      
+      const id = args.id;
       const genre = genres.find((genre) => genre.id === id);
-      if(!genre) {
+      if (!genre) {
         return null;
       }
       return genre;
+    },
+  },
+  Genre: {
+    courses: (parent, args, context) => {
+      return courses.filter((course) => course.genreId === parent.id);
     },
   },
 };
