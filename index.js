@@ -6,9 +6,39 @@ const typeDefs = gql`
     numOfCourses: Int
     price: Float
     isTrainer: Boolean
-    courses: [String]
+    courses: [Course]
+  }
+  type Course {
+    name: String!
+    description: String!
+    price: Float!
+    discount: Boolean!
   }
 `;
+
+const courses = [
+  {
+    id: "book-06",
+    name: "TypeScript Basics",
+    description: "TypeScript Basics for beginners",
+    price: 599.99,
+    discount: false,
+  },
+  {
+    id: "book-07",
+    name: "GraphQL Basics",
+    description: "GraphQL Basics for beginners",
+    price: 499.99,
+    discount: true,
+  },
+  {
+    id: "book-08",
+    name: "NextJS Basics",
+    description: "NextJS Basics for beginners",
+    price: 599.99,
+    discount: false,
+  },
+];
 
 const resolvers = {
   Query: {
@@ -25,8 +55,8 @@ const resolvers = {
       return true;
     },
     courses: () => {
-      return ["React", "Node", "GraphQL"];
-    }
+      return courses;
+    },
   },
 };
 
