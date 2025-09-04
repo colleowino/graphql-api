@@ -1,7 +1,10 @@
-const { genres } = require("../database");
-
 exports.Course = {
   genre: (parent, args, context) => {
-    return genres.find((genre) => genre.id === parent.genreId);
+    return context.genres.find((genre) => genre.id === parent.genreId);
   },
+  reviews: (parent, args, context) => {
+    const reviews = context.reviews;
+    const { id } = parent;
+    return reviews.filter((item) => item.courseId === id);
+  }
 };

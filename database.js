@@ -32,4 +32,15 @@ const courses = [
   },
 ];
 
-module.exports = { courses, genres }; 
+const reviews = [
+  {
+    id: "rev-01",
+    date: "2021-01-01",
+    title: "This is bad",
+    comment: "when i bought this it broke the computer",
+    rating: 4,
+    courseId: "book-06",
+  },
+];
+
+module.exports = { courses, genres, reviews };

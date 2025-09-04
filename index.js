@@ -4,9 +4,13 @@ const { Query } = require("./resolvers/Query");
 const { Course } = require("./resolvers/Course");
 const { Genre } = require("./resolvers/Genre");
 
-const qr = { Query, Course, Genre }
+const { courses, genres, reviews } = require("./database");
 
-const server = new ApolloServer({ typeDefs,resolvers: qr });
+const server = new ApolloServer({
+  typeDefs,
+  resolvers: { Query, Course, Genre },
+  context: { courses, genres, reviews },
+});
 
 server.listen().then(({ url }) => {
   console.log(`Server ready at ${url}`);

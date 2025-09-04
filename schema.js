@@ -6,10 +6,19 @@ exports.typeDefs = gql`
     numOfCourses: Int
     price: Float
     isTrainer: Boolean
-    courses: [Course]!
+    courses(filter: CoursesFilter): [Course!]!
     course(id: ID!): Course
     genres: [Genre!]!
     genre(id: ID!): Genre
+    reviews: [Review!]!
+  }
+  type Review {
+    id: ID!
+    date: String!
+    title: String!
+    comment: String!
+    rating: Int!
+    courseId: ID!
   }
   type Course {
     id: ID!
@@ -18,10 +27,16 @@ exports.typeDefs = gql`
     price: Float!
     discount: Boolean!
     genre: Genre
+    reviews: [Review!]!
   }
   type Genre {
     id: ID!
     name: String!
-    courses: [Course!]!
+   courses(filter: CoursesFilter): [Course!]!
+  }
+
+  input CoursesFilter {
+    discount: Boolean
+    avgRating: Int
   }
 `;
