@@ -17,7 +17,7 @@ const typeDefs = gql`
     description: String!
     price: Float!
     discount: Boolean!
-    genreId: ID!
+    genre: Genre
   }
   type Genre {
     id: ID!
@@ -100,6 +100,11 @@ const resolvers = {
   Genre: {
     courses: (parent, args, context) => {
       return courses.filter((course) => course.genreId === parent.id);
+    },
+  },
+  Course: {
+    genre: (parent, args, context) => {
+      return genres.find((genre) => genre.id === parent.genreId);
     },
   },
 };
