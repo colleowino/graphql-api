@@ -1,15 +1,34 @@
-const { ApolloServer, gql} = require('apollo-server');
+const { ApolloServer, gql } = require("apollo-server");
 
-const typeDefs = gql `
+const typeDefs = gql`
   type Query {
-    welcome: String
-  }`
+    welcome: String!
+    numOfCourses: Int
+    price: Float
+    isTrainer: Boolean
+    courses: [String]
+  }
+`;
 
 const resolvers = {
   Query: {
-    welcome: () => 'Welcome to the world of GraphQL'
-  }
-}
+    welcome: () => {
+      return null;
+    },
+    numOfCourses: () => {
+      return 12;
+    },
+    price: () => {
+      return 99.99;
+    },
+    isTrainer: () => {
+      return true;
+    },
+    courses: () => {
+      return ["React", "Node", "GraphQL"];
+    }
+  },
+};
 
 const server = new ApolloServer({ typeDefs, resolvers });
 
