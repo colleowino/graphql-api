@@ -1,30 +1,5 @@
 const { ApolloServer, gql } = require("apollo-server");
-
-const typeDefs = gql`
-  type Query {
-    welcome: String!
-    numOfCourses: Int
-    price: Float
-    isTrainer: Boolean
-    courses: [Course]!
-    course(id: ID!): Course
-    genres: [Genre!]!
-    genre(id: ID!): Genre
-  }
-  type Course {
-    id: ID!
-    name: String!
-    description: String!
-    price: Float!
-    discount: Boolean!
-    genre: Genre
-  }
-  type Genre {
-    id: ID!
-    name: String!
-    courses: [Course!]!
-  }
-`;
+const { typeDefs } = require("./schema");
 
 const genres = [
   { id: "cat-01", name: "Fiction" },
