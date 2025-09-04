@@ -1,20 +1,34 @@
 const { ApolloServer, gql } = require("apollo-server");
 
+const genres = [
+  { id: "cat-01", name: "Fiction" },
+  { id: "cat-02", name: "Non-Fiction" },
+  { id: "cat-03", name: "Science Fiction" },
+  { id: "cat-04", name: "Fantasy" },
+]
+
 const typeDefs = gql`
   type Query {
     welcome: String!
     numOfCourses: Int
     price: Float
     isTrainer: Boolean
-    courses: [Course]
+    courses: [Course]!
     course(id: ID!): Course
+    genres: [Genre!]!
+    genre(id: ID!): Genre
   }
   type Course {
-    id: String!
+    id: ID!
     name: String!
     description: String!
     price: Float!
     discount: Boolean!
+    genreId: ID!
+  }
+  type Genre {
+    id: ID!
+    name: String!
   }
 `;
 
@@ -25,6 +39,7 @@ const courses = [
     description: "TypeScript Basics for beginners",
     price: 599.99,
     discount: false,
+    genreId: "cat-01",
   },
   {
     id: "book-07",
@@ -32,6 +47,7 @@ const courses = [
     description: "GraphQL Basics for beginners",
     price: 499.99,
     discount: true,
+    genreId: "cat-02",
   },
   {
     id: "book-08",
@@ -39,13 +55,14 @@ const courses = [
     description: "NextJS Basics for beginners",
     price: 599.99,
     discount: false,
+    genreId: "cat-03",
   },
 ];
 
 const resolvers = {
   Query: {
     welcome: () => {
-      return null;
+      return "welcome to the GraphQL API";
     },
     numOfCourses: () => {
       return 12;
@@ -66,7 +83,18 @@ const resolvers = {
         return null;
       }
       return course;
-    }
+    },
+    genres: () => {
+      return genres;
+    },
+    genre: (parent, args, context) => {
+      const id = args.id;      
+      const genre = genres.find((genre) => genre.id === id);
+      if(!genre) {
+        return null;
+      }
+      return genre;
+    },
   },
 };
 
