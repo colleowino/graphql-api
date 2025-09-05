@@ -2,7 +2,6 @@ const { gql } = require("apollo-server");
 
 exports.typeDefs = gql`
   type Query {
-    welcome: String!
     numOfCourses: Int
     price: Float
     isTrainer: Boolean
@@ -12,6 +11,7 @@ exports.typeDefs = gql`
     genre(id: ID!): Genre
     reviews: [Review!]!
   }
+
   type Review {
     id: ID!
     date: String!
@@ -20,6 +20,7 @@ exports.typeDefs = gql`
     rating: Int!
     courseId: ID!
   }
+
   type Course {
     id: ID!
     name: String!
@@ -29,10 +30,32 @@ exports.typeDefs = gql`
     genre: Genre
     reviews: [Review!]!
   }
+
   type Genre {
     id: ID!
     name: String!
-   courses(filter: CoursesFilter): [Course!]!
+    courses(filter: CoursesFilter): [Course!]!
+  }
+
+  type Mutation {
+    addGenre(input: AddGenreInput!): Genre!
+    addCourse(input: AddCourseInput!): Course!
+  }
+  
+  input AddGenreInput {
+    name: String!
+  }
+
+  input AddCourseInput {
+    name: String!
+    description: String!
+    price: Float!
+    discount: Boolean!
+    genreId: ID!
+  }
+
+  input AddGenreInput {
+    name: String!
   }
 
   input CoursesFilter {

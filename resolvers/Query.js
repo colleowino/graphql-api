@@ -1,9 +1,6 @@
 const { reviews } = require("../database");
 
 exports.Query = {
-  welcome: () => {
-    return "welcome to the GraphQL API";
-  },
   numOfCourses: () => {
     return 12;
   },
@@ -53,7 +50,7 @@ exports.Query = {
           return avgCourseRating >= avgRating;
         });
       }
-      return filteredCourses;
     }
+    return filteredCourses;
   },
 };
