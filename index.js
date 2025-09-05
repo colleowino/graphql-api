@@ -5,12 +5,13 @@ const { Mutation } = require("./resolvers/Mutation");
 const { Course } = require("./resolvers/Course");
 const { Genre } = require("./resolvers/Genre");
 
-const { courses, genres, reviews } = require("./database");
+// const { courses, genres, reviews } = require("./database");
+const { db } = require("./database");
 
 const server = new ApolloServer({
   typeDefs,
   resolvers: { Query, Mutation, Course, Genre },
-  context: { courses, genres, reviews },
+  context: { db },
 });
 
 server.listen().then(({ url }) => {

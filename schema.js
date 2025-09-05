@@ -46,6 +46,7 @@ exports.typeDefs = gql`
     addGenre(input: AddGenreInput!): Genre!
     addCourse(input: AddCourseInput!): Course!
     addReview(input: AddReviewInput!): Review!
+    deleteGenre(id: ID!): Boolean!
   }
   
   input AddGenreInput {

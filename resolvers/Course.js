@@ -1,10 +1,11 @@
 exports.Course = {
   genre: (parent, args, context) => {
-    return context.genres.find((genre) => genre.id === parent.genreId);
+    const db = context.db
+    return db.genres.find((genre) => genre.id === parent.genreId);
   },
   reviews: (parent, args, context) => {
-    const reviews = context.reviews;
+    const db = context.db;
     const { id } = parent;
-    return reviews.filter((item) => item.courseId === id);
+    return db.reviews.filter((item) => item.courseId === id);
   }
 };

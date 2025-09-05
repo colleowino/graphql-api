@@ -1,4 +1,5 @@
-const { reviews } = require("../database");
+// const { reviews } = require("../database");
+const { db } = require("../database");
 
 exports.Query = {
   numOfCourses: () => {
@@ -10,28 +11,28 @@ exports.Query = {
   isTrainer: () => {
     return true;
   },
-  course: (parent, args, context) => {
+  course: (parent, args, { db }) => {
     const id = args.id;
-    const course = context.courses.find((course) => course.id === id);
+    const course = db.courses.find((course) => course.id === id);
     if (!course) {
       return null;
     }
     return course;
   },
-  reviews: (parent, args, context) => context.reviews,
-  genres: (parent, args, context) => context.genres,
-  genre: (parent, args, context) => {
+  reviews: (parent, args, { db }) => db.reviews,
+  genres: (parent, args, { db }) => db.genres,
+  genre: (parent, args, { db }) => {
     const id = args.id;
-    const genre = context.genres.find((genre) => genre.id === id);
+    const genre = db.genres.find((genre) => genre.id === id);
     if (!genre) {
       return null;
     }
     return genre;
   },
-  courses: (parent, args, context) => {
-    let filteredCourses = context.courses;
+  courses: (parent, args, { db }) => {
+    let filteredCourses = db.courses;
     const { filter } = args;
-    let { reviews } = context;
+    // let { reviews } = db;
     if (filter) {
       const { discount, avgRating } = filter;
       if (discount)
@@ -40,7 +41,7 @@ exports.Query = {
         filteredCourses = filteredCourses.filter((item) => {
           let sum = 0;
           let numOfReviews = 0;
-          reviews.forEach((review) => {
+          db.reviews.forEach((review) => {
             if (review.courseId === item.id) {
               sum += review.rating;
               numOfReviews++;
