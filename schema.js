@@ -37,9 +37,15 @@ exports.typeDefs = gql`
     courses(filter: CoursesFilter): [Course!]!
   }
 
+  input CoursesFilter {
+    discount: Boolean
+    avgRating: Int
+  }
+
   type Mutation {
     addGenre(input: AddGenreInput!): Genre!
     addCourse(input: AddCourseInput!): Course!
+    addReview(input: AddReviewInput!): Review!
   }
   
   input AddGenreInput {
@@ -54,12 +60,11 @@ exports.typeDefs = gql`
     genreId: ID!
   }
 
-  input AddGenreInput {
-    name: String!
-  }
-
-  input CoursesFilter {
-    discount: Boolean
-    avgRating: Int
+  input AddReviewInput {
+    date: String!
+    title: String!
+    comment: String!
+    rating: Int!
+    courseId: ID!
   }
 `;

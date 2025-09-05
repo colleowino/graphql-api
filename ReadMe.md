@@ -51,3 +51,24 @@ query{
   }
 }
 ```
+### Adding review
+```
+mutation($addReviewInput2: AddReviewInput!){
+  addReview(input: $addReviewInput2) {
+    id
+    rating
+    date
+  }
+}
+```
+#### Variables
+```
+{
+  "addReviewInput2": {
+    "date": "2025-09-05",
+    "title": "The best book",
+    "comment": "Must read for everyone",
+    "rating": 5,
+    "courseId": "book-06"
+  }
+```
