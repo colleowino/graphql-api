@@ -23,12 +23,31 @@ There are 3 models/objects *Courses*, *Genres* and *Reviews*.
 - Some of the code snippets were not shown exactly where they would go in the code and were left to the user to decide.
 
 ### APIs for testing 
-### courses
+- Feel free to add fields if they belong to the entity.
+### Courses, Genres, Reviews
 ```
 query{
   courses {
     id
     name
+  }
+}
+```
+```
+query{
+  genres {
+    id
+    name
+  }
+}
+```
+
+```
+query{
+  reviews {
+    id
+    title
+    courseId
   }
 }
 ```
